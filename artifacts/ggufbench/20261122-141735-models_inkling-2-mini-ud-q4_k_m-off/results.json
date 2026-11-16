@@ -1,0 +1,43 @@
+{
+ "ggufbench": "0.1.0",
+ "engine_build": "llama-1.0.0-dev+8a97fa9",
+ "baseline": "ed3153c0",
+ "rows": [
+  {
+   "model": "models_inkling-2-mini-ud-q4_k_m",
+   "task": "tools",
+   "outcome": "pass",
+   "reason": "tools 18/18 tasks passed (score 1.00)",
+   "score": 1.0,
+   "graded": {
+    "passed": 18,
+    "total": 18
+   },
+   "artifact": "results/runs/20261122-141735-models_inkling-2-mini-ud-q4_k_m-off.json"
+  },
+  {
+   "model": "models_inkling-2-mini-ud-q4_k_m",
+   "task": "code",
+   "outcome": "fail",
+   "reason": "code 62/72 tasks passed (score 0.86)",
+   "score": 0.8611111111111112,
+   "graded": {
+    "passed": 62,
+    "total": 72
+   },
+   "artifact": "results/runs/20261122-141735-models_inkling-2-mini-ud-q4_k_m-off.json"
+  },
+  {
+   "model": "models_inkling-2-mini-ud-q4_k_m",
+   "task": "agent",
+   "outcome": "fail",
+   "reason": "agent 67/72 tasks passed (score 0.93)",
+   "score": 0.9305555555555556,
+   "graded": {
+    "passed": 67,
+    "total": 72
+   },
+   "artifact": "results/runs/20261122-141735-models_inkling-2-mini-ud-q4_k_m-off.json"
+  }
+ ]
+}
