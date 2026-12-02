@@ -5,7 +5,6 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
-from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -42,10 +41,9 @@ QWEN = "qwen2.5-7b-instruct-q4_k_m"
 
 
 @pytest.fixture
-def proposal_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+def proposal_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(BENCH_ROOT_ENV, str(BENCH_ROOT))
     monkeypatch.setenv(RUN_ROOT_ENV, str(RUN_LOGS))
-    yield
 
 
 def propose(bench_root: Path, run_log: Path) -> str | DebriefError:
@@ -64,7 +62,8 @@ def test_propose_role_diffs_the_failed_role_to_the_bench_winner() -> None:
     )
     assert f"- BW_ROLE_WORKER={QWEN}" in answer
     assert f"+ BW_ROLE_WORKER={LLAMA}" in answer
-    assert "why run:" in answer and "why bench:" in answer
+    assert "why run:" in answer
+    assert "why bench:" in answer
     assert "score 0.86" in answer
     assert "signature: joins:40,limits:10,syntax:20@b4937-graded-baseline@llama.cpp-b4937" in answer
     assert "not applied" in answer
@@ -817,10 +816,13 @@ def test_serving_routing_propose_leaves_the_slice_fixtures_byte_identical(
 
     assert proposal.error is None
     assert "+ BW_ROLE_WORKER=" in proposal.proposal
-    assert spanning.error is not None and spanning.error.code == INCOMPARABLE_ROWS
+    assert spanning.error is not None
+    assert spanning.error.code == INCOMPARABLE_ROWS
     assert all_passed.proposal == "no proposal: every logged step passed"
-    assert missing_bench.error is not None and missing_bench.error.code == BENCH_SOURCE_MISSING
-    assert missing_run.error is not None and missing_run.error.code == RUN_SOURCE_MISSING
+    assert missing_bench.error is not None
+    assert missing_bench.error.code == BENCH_SOURCE_MISSING
+    assert missing_run.error is not None
+    assert missing_run.error.code == RUN_SOURCE_MISSING
     assert isinstance(poisoned, DebriefError)
     assert poisoned.code == SOURCE_UNPARSEABLE
     assert _slice_fixture_fingerprint() == before

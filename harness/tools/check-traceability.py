@@ -169,10 +169,15 @@ def exempt_reason(status: str) -> str | None:
     case-insensitive on the leading word; anything else (including an empty
     cell, i.e. no row) is not an exemption.
     """
-    m = re.match(r"^exempt\b\s*:?\s*(.*)$", status.strip(), re.IGNORECASE)
-    if m is None:
+    cell = status.strip()
+    if re.match(r"^exempt\b", cell, re.IGNORECASE) is None:
         return None
-    return m.group(1).strip()
+    # Same reading as `^exempt\b\s*:?(.*)$`, split by hand so the engine has no
+    # quantifier pairs to backtrack into (S8786).
+    rest = cell[len("exempt") :].lstrip()
+    if rest.startswith(":"):
+        rest = rest[1:]
+    return rest.strip()
 
 
 def check_feature(root: Path, feature: str) -> dict:

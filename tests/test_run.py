@@ -5,7 +5,6 @@ from __future__ import annotations
 import ast
 import hashlib
 import os
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -27,9 +26,8 @@ BROKEN_RUN = RUN_LOGS / "run-2026-11-02T09-14Z.log"
 
 
 @pytest.fixture
-def run_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+def run_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(RUN_ROOT_ENV, str(RUN_LOGS))
-    yield
 
 
 def test_inspect_run_maps_each_logged_step_to_a_finding() -> None:

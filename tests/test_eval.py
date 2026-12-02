@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -36,9 +35,8 @@ TASKS = {"A_implement", "B_fix", "C_review", "D_diagnose", "E_largefile"}
 
 
 @pytest.fixture
-def eval_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+def eval_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(EVAL_ROOT_ENV, str(EVAL_ROOT))
-    yield
 
 
 def _query(root: Path) -> list[Finding] | DebriefError:
@@ -175,7 +173,8 @@ def test_truncated_battery_is_a_second_signature(tmp_path: Path) -> None:
 
     truncated = _rows(_query(served))[0].signature
 
-    assert intact is not None and truncated is not None
+    assert intact is not None
+    assert truncated is not None
     assert truncated.baseline != intact.baseline
     assert truncated.graded_counts == intact.graded_counts
     refusal = shared_signature(_rows(_query(served)) + _rows(_query(EVAL_ROOT)))

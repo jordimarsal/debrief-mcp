@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -29,9 +28,8 @@ SQL_JOIN_SIGNATURE_KEY = "joins:40,limits:10,syntax:20@b4937-graded-baseline@lla
 
 
 @pytest.fixture
-def bench_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+def bench_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(BENCH_ROOT_ENV, str(BENCH_ROOT))
-    yield
 
 
 def test_query_bench_answers_from_real_artifact_root() -> None:

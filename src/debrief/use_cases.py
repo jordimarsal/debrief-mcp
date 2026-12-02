@@ -132,7 +132,7 @@ def _role_proposal(
             f"note: no passing model for {failure.task} in the bench cohort,"
             f" keeping {role_env}={failure.model}"
         ]
-    winner = sorted(candidates, key=lambda row: (-(row.measure or 0.0), row.model))[0]
+    winner = min(candidates, key=lambda row: (-(row.measure or 0.0), row.model))
     return [
         f"proposal: {role_env} holds {failure.model}, which failed task {failure.task}",
         f"- {role_env}={failure.model}",
