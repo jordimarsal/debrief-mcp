@@ -1,0 +1,43 @@
+{
+ "ggufbench": "0.1.0",
+ "engine_build": "llama-1.1.1-dev+04a0341",
+ "baseline": "ed3153c0",
+ "rows": [
+  {
+   "model": "models_qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002",
+   "task": "tools",
+   "outcome": "fail",
+   "reason": "tools 17/18 tasks passed (score 0.94)",
+   "score": 0.9444444444444444,
+   "graded": {
+    "passed": 17,
+    "total": 18
+   },
+   "artifact": "results/runs/20261206-224027-models_qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002-off.json"
+  },
+  {
+   "model": "models_qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002",
+   "task": "code",
+   "outcome": "fail",
+   "reason": "code 61/72 tasks passed (score 0.85)",
+   "score": 0.8472222222222222,
+   "graded": {
+    "passed": 61,
+    "total": 72
+   },
+   "artifact": "results/runs/20261206-224027-models_qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002-off.json"
+  },
+  {
+   "model": "models_qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002",
+   "task": "agent",
+   "outcome": "fail",
+   "reason": "agent 69/72 tasks passed (score 0.96)",
+   "score": 0.9583333333333334,
+   "graded": {
+    "passed": 69,
+    "total": 72
+   },
+   "artifact": "results/runs/20261206-224027-models_qwen4-35b-a3b-ud-q4_k_xl-00001-of-00002-off.json"
+  }
+ ]
+}

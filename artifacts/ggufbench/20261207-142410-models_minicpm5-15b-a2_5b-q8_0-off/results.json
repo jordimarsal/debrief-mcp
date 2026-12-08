@@ -1,0 +1,43 @@
+{
+ "ggufbench": "0.1.0",
+ "engine_build": "llama-1.1.1-dev+04a0341",
+ "baseline": "ed3153c0",
+ "rows": [
+  {
+   "model": "models_minicpm5-15b-a2_5b-q8_0",
+   "task": "tools",
+   "outcome": "fail",
+   "reason": "tools 9/18 tasks passed (score 0.50)",
+   "score": 0.5,
+   "graded": {
+    "passed": 9,
+    "total": 18
+   },
+   "artifact": "results/runs/20261207-142410-models_minicpm5-15b-a2_5b-q8_0-off.json"
+  },
+  {
+   "model": "models_minicpm5-15b-a2_5b-q8_0",
+   "task": "code",
+   "outcome": "fail",
+   "reason": "code 40/72 tasks passed (score 0.71)",
+   "score": 0.7142857142857143,
+   "graded": {
+    "passed": 40,
+    "total": 72
+   },
+   "artifact": "results/runs/20261207-142410-models_minicpm5-15b-a2_5b-q8_0-off.json"
+  },
+  {
+   "model": "models_minicpm5-15b-a2_5b-q8_0",
+   "task": "agent",
+   "outcome": "fail",
+   "reason": "agent 60/72 tasks passed (score 0.83)",
+   "score": 0.8333333333333334,
+   "graded": {
+    "passed": 60,
+    "total": 72
+   },
+   "artifact": "results/runs/20261207-142410-models_minicpm5-15b-a2_5b-q8_0-off.json"
+  }
+ ]
+}
